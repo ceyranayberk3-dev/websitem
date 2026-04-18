@@ -1,748 +1,252 @@
 <!DOCTYPE html>
-
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Ceyran — Liberal Düşünce</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <title>Ayberk Ceyran — Liberal Düşünce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --blue-deep: #0a1628;
-      --blue-mid: #1a3a6b;
-      --blue-accent: #2563eb;
-      --blue-light: #60a5fa;
-      --blue-pale: #dbeafe;
-      --gold: #f0b429;
-      --white: #f8faff;
-      --gray: #94a3b8;
+      --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.4);
+      --accent-blue: #3b82f6;
+      --text-main: #1e293b;
+      --text-light: #64748b;
+      --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
     }
 
-```
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--blue-deep);
-  color: var(--white);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-/* ── NAV ── */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.2rem 4rem;
-  background: rgba(10,22,40,0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(96,165,250,0.1);
-}
-
-.nav-logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.4rem;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  color: var(--white);
-  text-decoration: none;
-}
-
-.nav-logo span { color: var(--blue-light); }
-
-.nav-links {
-  display: flex;
-  gap: 2.5rem;
-  list-style: none;
-}
-
-.nav-links a {
-  color: var(--gray);
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  transition: color 0.2s;
-}
-
-.nav-links a:hover { color: var(--blue-light); }
-
-/* ── HERO ── */
-#hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: 8rem 4rem 4rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(37,99,235,0.18) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(96,165,250,0.1) 0%, transparent 60%);
-}
-
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(96,165,250,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(96,165,250,0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-.hero-content {
-  position: relative;
-  max-width: 700px;
-}
-
-.hero-tag {
-  display: inline-block;
-  background: rgba(37,99,235,0.2);
-  border: 1px solid rgba(96,165,250,0.3);
-  color: var(--blue-light);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.4rem 1rem;
-  border-radius: 2px;
-  margin-bottom: 2rem;
-  animation: fadeUp 0.8s ease both;
-}
-
-.hero-name {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(3.5rem, 8vw, 7rem);
-  font-weight: 900;
-  line-height: 1;
-  margin-bottom: 1.5rem;
-  animation: fadeUp 0.8s 0.1s ease both;
-}
-
-.hero-name .highlight {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--blue-light);
-}
-
-.hero-desc {
-  font-size: 1.15rem;
-  color: var(--gray);
-  line-height: 1.7;
-  max-width: 520px;
-  margin-bottom: 2.5rem;
-  animation: fadeUp 0.8s 0.2s ease both;
-  font-weight: 300;
-}
-
-.hero-cta {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  animation: fadeUp 0.8s 0.3s ease both;
-}
-
-.btn-primary {
-  background: var(--blue-accent);
-  color: #fff;
-  padding: 0.85rem 2rem;
-  border: none;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  text-decoration: none;
-  letter-spacing: 0.05em;
-  transition: background 0.2s, transform 0.2s;
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-}
-
-.btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); }
-
-.btn-outline {
-  background: transparent;
-  color: var(--blue-light);
-  padding: 0.85rem 2rem;
-  border: 1px solid rgba(96,165,250,0.4);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  text-decoration: none;
-  letter-spacing: 0.05em;
-  transition: border-color 0.2s, color 0.2s, transform 0.2s;
-}
-
-.btn-outline:hover {
-  border-color: var(--blue-light);
-  color: #fff;
-  transform: translateY(-2px);
-}
-
-/* Vertical text */
-.hero-side {
-  position: absolute;
-  right: 4rem;
-  top: 50%;
-  transform: translateY(-50%) rotate(90deg);
-  font-size: 0.7rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: rgba(96,165,250,0.4);
-  transform-origin: center center;
-}
-
-/* ── SECTIONS SHARED ── */
-section {
-  padding: 6rem 4rem;
-}
-
-.section-label {
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--blue-light);
-  margin-bottom: 0.75rem;
-}
-
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
-  margin-bottom: 3rem;
-  line-height: 1.2;
-}
-
-.section-title em {
-  font-style: italic;
-  color: var(--blue-light);
-}
-
-/* ── HAKKIMDA ── */
-#hakkimda {
-  background: rgba(26,58,107,0.15);
-  border-top: 1px solid rgba(96,165,250,0.08);
-  border-bottom: 1px solid rgba(96,165,250,0.08);
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 4rem;
-  align-items: start;
-  max-width: 1100px;
-}
-
-.about-photo {
-  aspect-ratio: 3/4;
-  background: linear-gradient(135deg, var(--blue-mid), rgba(37,99,235,0.3));
-  border: 1px solid rgba(96,165,250,0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4rem;
-  color: rgba(96,165,250,0.3);
-  position: relative;
-  overflow: hidden;
-}
-
-.about-photo::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(96,165,250,0.05) 0%, transparent 60%);
-}
-
-.photo-placeholder {
-  font-family: 'Playfair Display', serif;
-  font-size: 1rem;
-  color: rgba(96,165,250,0.5);
-  text-align: center;
-  padding: 1rem;
-}
-
-.about-text p {
-  font-size: 1.05rem;
-  color: var(--gray);
-  line-height: 1.85;
-  margin-bottom: 1.5rem;
-  font-weight: 300;
-}
-
-.about-text p strong {
-  color: var(--white);
-  font-weight: 500;
-}
-
-.about-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 2rem;
-}
-
-.tag {
-  background: rgba(37,99,235,0.15);
-  border: 1px solid rgba(96,165,250,0.2);
-  color: var(--blue-light);
-  font-size: 0.8rem;
-  padding: 0.35rem 0.85rem;
-  letter-spacing: 0.05em;
-}
-
-/* ── MAKALELER ── */
-#makaleler { max-width: 1100px; margin: 0 auto; }
-
-.articles-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.article-card {
-  background: rgba(26,58,107,0.2);
-  border: 1px solid rgba(96,165,250,0.1);
-  padding: 2rem;
-  cursor: pointer;
-  transition: border-color 0.2s, transform 0.2s, background 0.2s;
-  position: relative;
-  overflow: hidden;
-}
-
-.article-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 3px;
-  height: 0;
-  background: var(--blue-accent);
-  transition: height 0.3s;
-}
-
-.article-card:hover {
-  border-color: rgba(96,165,250,0.3);
-  transform: translateY(-4px);
-  background: rgba(26,58,107,0.35);
-}
-
-.article-card:hover::before { height: 100%; }
-
-.card-cat {
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--blue-light);
-  margin-bottom: 0.75rem;
-}
-
-.card-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
-  line-height: 1.4;
-}
-
-.card-desc {
-  font-size: 0.9rem;
-  color: var(--gray);
-  line-height: 1.65;
-  font-weight: 300;
-}
-
-.card-date {
-  margin-top: 1.5rem;
-  font-size: 0.75rem;
-  color: rgba(148,163,184,0.5);
-  letter-spacing: 0.05em;
-}
-
-/* ── BLOG ── */
-#blog {
-  background: rgba(26,58,107,0.1);
-  border-top: 1px solid rgba(96,165,250,0.08);
-}
-
-.blog-inner { max-width: 1100px; margin: 0 auto; }
-
-.blog-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  background: rgba(96,165,250,0.08);
-}
-
-.blog-item {
-  background: var(--blue-deep);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.75rem 2rem;
-  cursor: pointer;
-  transition: background 0.2s, padding-left 0.2s;
-}
-
-.blog-item:hover {
-  background: rgba(26,58,107,0.4);
-  padding-left: 2.5rem;
-}
-
-.blog-item-left { flex: 1; }
-
-.blog-item-tag {
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--blue-light);
-  margin-bottom: 0.4rem;
-}
-
-.blog-item-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.blog-item-right {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  flex-shrink: 0;
-}
-
-.blog-item-date {
-  font-size: 0.8rem;
-  color: var(--gray);
-  letter-spacing: 0.05em;
-}
-
-.blog-arrow {
-  color: var(--blue-light);
-  font-size: 1.2rem;
-  transition: transform 0.2s;
-}
-
-.blog-item:hover .blog-arrow { transform: translateX(4px); }
-
-/* ── SOSYAL MEDYA ── */
-#sosyal {
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.social-links {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  margin-top: 1rem;
-}
-
-.social-link {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 2rem;
-  background: rgba(26,58,107,0.2);
-  border: 1px solid rgba(96,165,250,0.15);
-  color: var(--white);
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
-}
-
-.social-link:hover {
-  background: rgba(37,99,235,0.25);
-  border-color: rgba(96,165,250,0.4);
-  transform: translateY(-3px);
-}
-
-.social-icon {
-  width: 20px;
-  height: 20px;
-  fill: var(--blue-light);
-}
-
-/* ── FOOTER ── */
-footer {
-  border-top: 1px solid rgba(96,165,250,0.08);
-  padding: 2rem 4rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.footer-logo {
-  font-family: 'Playfair Display', serif;
-  font-weight: 900;
-  font-size: 1.1rem;
-  color: rgba(255,255,255,0.4);
-}
-
-.footer-logo span { color: var(--blue-light); }
-
-.footer-copy {
-  font-size: 0.8rem;
-  color: rgba(148,163,184,0.4);
-}
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  nav { padding: 1rem 1.5rem; }
-  .nav-links { display: none; }
-  #hero { padding: 7rem 1.5rem 3rem; }
-  .hero-side { display: none; }
-  section { padding: 4rem 1.5rem; }
-  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-  .about-photo { max-width: 250px; }
-  footer { flex-direction: column; gap: 1rem; text-align: center; }
-}
-```
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 10%;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent-blue); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent-blue); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .hero-tag {
+      background: #fff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: white;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4); }
+
+    /* ── GLASS SECTIONS ── */
+    section { padding: 6rem 10%; }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 3rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ── MAKALELER ── */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .article-item {
+      background: white;
+      padding: 2rem;
+      border-radius: 18px;
+      transition: 0.3s;
+      border: 1px solid transparent;
+    }
+
+    .article-item:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-5px);
+    }
+
+    .card-cat { color: var(--accent-blue); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; }
+
+    /* ── SOSYAL ── */
+    .social-container {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .social-icon {
+      background: white;
+      width: 50px; height: 50px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: 0.3s;
+    }
+
+    .social-icon:hover { background: var(--accent-blue); color: white; transform: scale(1.1); }
+
+    footer {
+      padding: 3rem;
+      text-align: center;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
 
-<!-- NAV -->
-
 <nav>
-  <a href="#hero" class="nav-logo">CEYRAN<span>.</span></a>
+  <a href="#" class="nav-logo">AYBERK<span>.</span></a>
   <ul class="nav-links">
     <li><a href="#hakkimda">Hakkımda</a></li>
     <li><a href="#makaleler">Makaleler</a></li>
-    <li><a href="#blog">Blog</a></li>
     <li><a href="#sosyal">İletişim</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
-
 <section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-tag">Liberal Düşünce · İktisat · Siyaset</div>
-    <h1 class="hero-name">
-      <span class="highlight">CEYRAN</span><br>
-    </h1>
-    <p class="hero-desc">
-      Birey özgürlüğüne, serbest piyasaya ve açık topluma inanan bir liberal. 
-      İktisat, siyaset felsefesi ve güncel meselelere dair düşüncelerimi burada paylaşıyorum.
-    </p>
-    <div class="hero-cta">
-      <a href="#makaleler" class="btn-primary">Makalelerimi Oku</a>
-      <a href="#hakkimda" class="btn-outline">Hakkımda</a>
-    </div>
+  <div class="hero-tag">LİBERAL PERSPEKTİF</div>
+  <h1 class="hero-name">Ayberk Ceyran</h1>
+  <p class="hero-desc">Bireysel özgürlükler, serbest piyasa ekonomisi ve açık toplum üzerine analizler ve düşünceler.</p>
+  <div class="btn-group">
+    <a href="#makaleler" class="btn btn-primary">Yazıları Oku</a>
+    <a href="#hakkimda" class="btn" style="background: white; color: var(--text-main);">Hikayem</a>
   </div>
-  <div class="hero-side">Libertas · Ratio · Progressus</div>
 </section>
-
-<!-- HAKKIMDA -->
 
 <section id="hakkimda">
-  <div class="about-grid">
-    <div class="about-photo">
-      <div class="photo-placeholder">Fotoğrafın<br>buraya gelecek</div>
-    </div>
-    <div class="about-text">
-      <div class="section-label">Hakkımda</div>
-      <h2 class="section-title">Merhaba, ben <em>Ceyran</em></h2>
-      <p>
-        19 yaşındayım ve liberalizmin temel değerlerine — <strong>birey özgürlüğü, 
-        hukukun üstünlüğü ve açık toplum</strong> — inanan biriyim. 
-        İktisat alanında eğitim alıyorum; ekonomi politikaları ve siyaset felsefesi 
-        üzerine düşünmek, yazmak ve tartışmak benim için sadece bir ilgi değil, bir tutku.
-      </p>
-      <p>
-        Bu site; fikirlerimi özgürce ifade ettiğim, güncel meseleleri liberal bir perspektiften 
-        analiz ettiğim ve düşünce üretebildiğim bir alan. 
-        <strong>Hayek'ten Locke'a, Adam Smith'ten Popper'a</strong> uzanan bir fikir mirasının 
-        takipçisi olarak yazmaya devam ediyorum.
-      </p>
-      <p>
-        Fikirlerime katılsan da katılmasan da okuman yeterli — iyi bir tartışma her zaman 
-        daha iyi fikirler doğurur.
-      </p>
-      <div class="about-tags">
-        <span class="tag">Liberalizm</span>
-        <span class="tag">Serbest Piyasa</span>
-        <span class="tag">İktisat</span>
-        <span class="tag">Siyaset Felsefesi</span>
-        <span class="tag">Medeni Haklar</span>
-        <span class="tag">Bireycilik</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MAKALELERİM -->
-
-<section id="makaleler" style="max-width:1200px; margin:0 auto; padding: 6rem 4rem;">
-  <div class="section-label">Uzun Formlar</div>
-  <h2 class="section-title">Makalelerim</h2>
-  <div class="articles-grid">
-
-```
-<div class="article-card">
-  <div class="card-cat">Ekonomi Politikası</div>
-  <div class="card-title">Türkiye'de Serbest Piyasanın Önündeki Engeller</div>
-  <div class="card-desc">Regülasyon baskısı ve devlet müdahalesinin ekonomik büyüme üzerindeki etkileri üzerine bir analiz.</div>
-  <div class="card-date">Makale · Yakında</div>
-</div>
-
-<div class="article-card">
-  <div class="card-cat">Siyaset Felsefesi</div>
-  <div class="card-title">Hayek'in Spontan Düzeni: Piyasalar Neden Planlanamaz?</div>
-  <div class="card-desc">Friedrich Hayek'in bilgi problemi ve fiyat mekanizması üzerine düşüncelerinin günümüze yansıması.</div>
-  <div class="card-date">Makale · Yakında</div>
-</div>
-
-<div class="article-card">
-  <div class="card-cat">Özgürlükler</div>
-  <div class="card-title">İfade Özgürlüğü: Neden Her Zaman Savunulmalı?</div>
-  <div class="card-desc">Hoşumuza gitmeyen fikirlerin bile özgürce dolaşabildiği bir toplumun neden daha güçlü olduğu üzerine.</div>
-  <div class="card-date">Makale · Yakında</div>
-</div>
-```
-
-  </div>
-</section>
-
-<!-- BLOG -->
-
-<section id="blog">
-  <div class="blog-inner">
-    <div class="section-label">Kısa Notlar</div>
-    <h2 class="section-title">Blog</h2>
-    <div class="blog-list">
-
-```
-  <div class="blog-item">
-    <div class="blog-item-left">
-      <div class="blog-item-tag">Gündem</div>
-      <div class="blog-item-title">Merkez bankası bağımsızlığı neden önemli?</div>
-    </div>
-    <div class="blog-item-right">
-      <span class="blog-item-date">Yakında</span>
-      <span class="blog-arrow">→</span>
-    </div>
-  </div>
-
-  <div class="blog-item">
-    <div class="blog-item-left">
-      <div class="blog-item-tag">Felsefe</div>
-      <div class="blog-item-title">John Locke'u 2024'te okumak</div>
-    </div>
-    <div class="blog-item-right">
-      <span class="blog-item-date">Yakında</span>
-      <span class="blog-arrow">→</span>
-    </div>
-  </div>
-
-  <div class="blog-item">
-    <div class="blog-item-left">
-      <div class="blog-item-tag">Ekonomi</div>
-      <div class="blog-item-title">Enflasyon bir vergidir — ve en kötü vergilerden biridir</div>
-    </div>
-    <div class="blog-item-right">
-      <span class="blog-item-date">Yakında</span>
-      <span class="blog-arrow">→</span>
-    </div>
-  </div>
-
-  <div class="blog-item">
-    <div class="blog-item-left">
-      <div class="blog-item-tag">Kişisel</div>
-      <div class="blog-item-title">Neden liberal oldum?</div>
-    </div>
-    <div class="blog-item-right">
-      <span class="blog-item-date">Yakında</span>
-      <span class="blog-arrow">→</span>
-    </div>
-  </div>
-
-</div>
-```
-
-  </div>
-</section>
-
-<!-- SOSYAL MEDYA -->
-
-<section id="sosyal" style="padding: 6rem 4rem;">
-  <div style="max-width:700px; margin:0 auto; text-align:center;">
-    <div class="section-label">Bağlantıda Kal</div>
-    <h2 class="section-title">Sosyal <em>Medya</em></h2>
-    <p style="color:var(--gray); margin-bottom:3rem; font-weight:300; line-height:1.7;">
-      Güncel düşüncelerimi, kısa notlarımı ve paylaşımlarımı sosyal medyadan takip edebilirsin.
+  <div class="glass-card">
+    <h2 class="section-title">Merhaba, Ben Ayberk</h2>
+    <p style="font-size: 1.1rem; color: var(--text-light);">
+      19 yaşındayım ve rasyonel düşüncenin, birey odaklı bir toplum yapısının savunucusuyum. 
+      İktisat ve siyaset felsefesi arasındaki o ince çizgide, Türkiye ve dünya gündemini 
+      liberal bir süzgeçten geçirerek yorumlamayı amaçlıyorum. 
+      <br><br>
+      Fikirler, çarpıştıkça parlar. Bu yüzden burada sadece kendi doğrularımı değil, 
+      üzerine tartışabileceğimiz zeminleri inşa ediyorum.
     </p>
-    <div class="social-links">
-
-```
-  <!-- Twitter/X -->
-  <a href="https://twitter.com/" target="_blank" class="social-link">
-    <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-    </svg>
-    X (Twitter)
-  </a>
-
-  <!-- Instagram -->
-  <a href="https://instagram.com/" target="_blank" class="social-link">
-    <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-    </svg>
-    Instagram
-  </a>
-
-  <!-- LinkedIn -->
-  <a href="https://linkedin.com/" target="_blank" class="social-link">
-    <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-    </svg>
-    LinkedIn
-  </a>
-
-  <!-- YouTube -->
-  <a href="https://youtube.com/" target="_blank" class="social-link">
-    <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-    </svg>
-    YouTube
-  </a>
-
-</div>
-```
-
   </div>
 </section>
 
-<!-- FOOTER -->
+<section id="makaleler">
+  <h2 class="section-title" style="text-align: center;">Son Yazılar</h2>
+  <div class="articles-grid">
+    <div class="article-item">
+      <span class="card-cat">Ekonomi</span>
+      <h3 style="margin: 1rem 0;">Piyasa ve Bilgi Problemi</h3>
+      <p style="color: var(--text-light);">Neden merkezi planlama hiçbir zaman serbest fiyat mekanizmasının yerini tutamaz?</p>
+    </div>
+    <div class="article-item">
+      <span class="card-cat">Felsefe</span>
+      <h3 style="margin: 1rem 0;">Birey vs. Kolektif</h3>
+      <p style="color: var(--text-light);">Modern dünyada bireyin özerkliğini korumak neden her zamankinden daha zor?</p>
+    </div>
+  </div>
+</section>
+
+<section id="sosyal" style="text-align: center;">
+  <h2 class="section-title">Bağlantıda Kalalım</h2>
+  <div class="social-container">
+    <a href="#" class="social-icon" title="Twitter">X</a>
+    <a href="#" class="social-icon" title="LinkedIn">In</a>
+    <a href="#" class="social-icon" title="Instagram">Ig</a>
+  </div>
+</section>
 
 <footer>
-  <div class="footer-logo">CEYRAN<span>.</span></div>
-  <div class="footer-copy">© 2025 Ceyran — Tüm hakları saklıdır.</div>
+  © 2026 Ayberk Ceyran — Tüm hakları özgürdür.
 </footer>
 
 </body>
